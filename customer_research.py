@@ -166,7 +166,6 @@ plt.xlabel("Principal Component 1")
 plt.ylabel("Principal Component 2")
 plt.legend(title="Customer Group")
 plt.tight_layout()
-plt.show()
 
 # Figure 2: Purchase Channel Preference by Cluster
 channel_cols = ["NumWebPurchases", "NumCatalogPurchases", "NumStorePurchases"]
@@ -194,7 +193,6 @@ plt.title(
 plt.ylabel("Average Number of Purchases")
 plt.xticks(rotation=15)
 plt.tight_layout()
-plt.show()
 
 # Display Group Characteristics
 print("\n--- Summary Recommendations Table ---")
@@ -202,3 +200,5 @@ summary_metrics = df_clean.groupby("Cluster_Name")[
     ["Income", "Age", "Total_Mnt", "Total_Purchases", "Children", "Response"]
 ].mean()
 print(summary_metrics.round(2))
+
+plt.show()
