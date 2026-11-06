@@ -1,3 +1,29 @@
+# Python environment (venv)
+RECOMMENDED.
+
+A virtual environment (`venv`) is an isolated folder with its own Python packages, so the project's libraries don't mix with other projects or your system Python. Everyone creates their own; it is not shared through Git.
+
+```bash
+python -m venv .venv              # create it (once, in the project folder)
+
+.venv\Scripts\activate            # activate on Windows
+source .venv/bin/activate         # activate on macOS / Linux
+
+deactivate                        # leave the environment
+```
+
+When active, your terminal shows `(.venv)` at the start of the line. Activate it every time you open a new terminal to work on the project.
+
+## Install the libraries
+
+With the venv active:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn
+```
+
+(`sklearn` in the imports is installed under the name `scikit-learn`.)
+
 # Git & GitHub Cheatsheet
 
 Quick reference for Customer Research project which will help us to orient in GitHub.
@@ -29,7 +55,7 @@ git pull                          # get the latest changes (always first!)
 # ...edit files...
 
 git status                        # what changed?
-git add .                  # stage a file (or `git add file.py` for certain file)
+git add .                         # stage everything (or `git add file.py` for a certain file)
 git commit -m "Short description of the change"
 git push                          # send it to GitHub
 ```
@@ -39,12 +65,12 @@ git push                          # send it to GitHub
 Use a branch when you work on something bigger, so you don't break the others' code.
 
 ```bash
-git switch -c my-branch          # create and switch to a new branch
-git push -u origin my-branch     # first push of the branch
+git switch -c my-branch           # create and switch to a new branch
+git push -u origin my-branch      # first push of the branch
 git push                          # later pushes
 
 git switch main                   # go back to main
-git switch my-branch             # go to an existing branch
+git switch my-branch              # go to an existing branch
 git branch                        # list local branches
 ```
 
@@ -53,9 +79,9 @@ Merging a finished branch into `main`:
 ```bash
 git switch main
 git pull
-git merge my-feature
+git merge my-branch
 git push
-git branch -d my-feature          # delete the merged branch
+git branch -d my-branch           # delete the merged branch
 ```
 
 Getting a branch a teammate pushed:
@@ -72,3 +98,4 @@ git log --oneline                 # history
 git diff                          # unstaged changes
 git stash / git stash pop         # put changes aside / bring them back
 ```
+
