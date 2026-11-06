@@ -60,7 +60,8 @@ git commit -m "Short description of the change"
 git push                          # send it to GitHub
 ```
 
-## Branches
+<details>
+<summary>## Branches</summary>
 
 Use a branch when you work on something bigger, so you don't break the others' code.
 
@@ -98,4 +99,4 @@ git log --oneline                 # history
 git diff                          # unstaged changes
 git stash / git stash pop         # put changes aside / bring them back
 ```
-
+</details>
