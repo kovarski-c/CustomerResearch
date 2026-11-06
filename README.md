@@ -4,6 +4,7 @@ RECOMMENDED.
 A virtual environment (`venv`) is an isolated folder with its own Python packages, so the project's libraries don't mix with other projects or your system Python. Everyone creates their own; it is not shared through Git.
 
 ```bash
+cd <into the folder where you want to work on the project>
 python -m venv .venv              # create it (once, in the project folder)
 
 .venv\Scripts\activate            # activate on Windows
@@ -40,7 +41,6 @@ Use the same email as on your GitHub account. The repo owner must add the others
 ## Get the project
 
 ```bash
-cd <into the folder where you want to work on the project>
 git clone https://github.com/kovarski-c/CustomerResearch.git
 cd CustomerResearch
 ```
@@ -60,7 +60,8 @@ git commit -m "Short description of the change"
 git push                          # send it to GitHub
 ```
 
-## Branches
+<details>
+<summary><h2>Branches</h2></summary>
 
 Use a branch when you work on something bigger, so you don't break the others' code.
 
@@ -98,4 +99,13 @@ git log --oneline                 # history
 git diff                          # unstaged changes
 git stash / git stash pop         # put changes aside / bring them back
 ```
+</details>
 
+## Run the code
+
+Make sure you are in the project folder and the venv is active (you see `(.venv)` at the start of the line), then:
+
+```bash
+python3 customer_research.py      # macOS / Linux
+python customer_research.py       # Windows
+```
