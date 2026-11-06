@@ -1,16 +1,71 @@
 # Goals
+
+Run `python3 customer_research.py`. The console output is split into numbered sections (`1.` – `7.`). All figures are saved in `results/figures/` and all tables in `results/tables/`.
+
 ## Suggested goals from the file
 - [x] Application of appropriate data pre-processing methods for subsequent valid data analysis
 
   We inspected the raw data (missing values, duplicates, ranges) and then removed duplicate rows, replaced invalid birth years, imputed missing values (median for numeric, "Unknown" for categorical) and grouped marital status into broader categories. Every cleaning step is logged with the number of affected records. Skewed variables (`Income`, `Total_Mnt`) were capped at the 1st/99th percentile and log-transformed, and all clustering features were standardized.
+  <details>
+    <summary><b>What to write and where to find it</b></summary>
+
+    **Console:** sections `1. DATA INSPECTION`, `2. DATA PRE-PROCESSING & CLEANING LOG` and `3. OUTLIERS & SKEWNESS`.
+
+    **Files:** `results/tables/01_missing_values_raw.csv`, `01_describe_raw.csv`, `02_imputed_numeric_values.csv`, `03_outliers_and_skewness.csv`
+
+    **What to put in the report:**
+    - Dataset size and what was wrong with it: number of missing values per column (section 1), number of duplicate rows removed, number of invalid `Year_Birth` values (< 1920 or -1).
+    - How each problem was handled and why: median imputation for numeric columns (robust to outliers), "Unknown" for categorical ones, duplicates removed, invalid birth years replaced by the median.
+    - How `Age` was computed (reference year printed in section 2, taken from the latest `Dt_Customer` year).
+    - Marital status grouping into `Partner` / `Single` / `Unknown` / `Other`, and how many records fell into "Other".
+    - Outliers and skewness (section 3, table `03_outliers_and_skewness.csv`): `Income` and `Total_Mnt` are strongly right-skewed, so extreme values were capped at the 1st/99th percentile and log-transformed for modelling. The `skew_raw` vs `skew_after_processing` columns show the effect.
+    - Scaling: all features were standardized (`StandardScaler`) because K-Means and PCA are distance/variance based.
+
+    </details>
 
 - [x] Selection of the features relating to the targeted customer group
 
   We selected seven features describing who the customer is (`Income`, `Age`, `Children`), how much they buy (`Total_Mnt`, `Total_Purchases`) and how they engage with the company (`NumWebVisitsMonth`, `Recency`), some of them aggregated from the raw columns. A Spearman correlation heatmap shows that the features carry mostly independent information. Variables not used for clustering (campaigns, complaints, education, household) are kept to describe the segments afterwards.
 
+  <details>
+    <summary><b>What to write and where to find it</b></summary>
+
+    **Console:** section `4. FEATURE SELECTION - correlation of the clustering features`.
+
+    **Files:** `results/figures/01_feature_correlation.png`, `results/tables/04_feature_correlation.csv`, `results/tables/03_outliers_and_skewness.csv`
+
+    **What to put in the report:**
+    - Define the targeted customer group first (e.g. all customers of the company, to be split into segments for marketing).
+    - List the 7 clustering features (`Income`, `Age`, `Total_Mnt`, `Total_Purchases`, `Children`, `NumWebVisitsMonth`, `Recency`) and explain why each is relevant: who the customer is (income, age, children), how much they buy (total spending, purchases), how they engage (web visits, recency).
+    - Explain engineered features (`Total_Mnt`, `Total_Purchases`, `Children`): they summarize several raw columns into one meaningful variable.
+    - Use the correlation heatmap to show that the features are not redundant. Point out the pairs with high correlation (probably `Income` with `Total_Mnt`) and state whether you kept both and why.
+    - Explain what was deliberately NOT used for clustering (campaign acceptance, complaints, education, household type, discount purchases) and that these are used afterwards to describe the segments (see next point).
+
+    </details>
+
 - [x] Identifying and interpreting different groups of customers with similar/different „characteristics“
 
   K-Means clustering (k = 3, supported by the elbow method and silhouette score) splits customers into three segments, which are visualized with PCA and named from their profiles. Each segment is described by its size, income, age, children, spending, preferred channel and web visits, and by variables outside the clustering (spending mix, campaign acceptance, complaints, discount purchases, education, household). This interpretation will be extended by the follow-up questions.
+
+  <details>
+    <summary><b>What to write and where to find it</b></summary>
+
+    **Console:** sections `5. CHOOSING THE NUMBER OF CLUSTERS`, `6. CLUSTERING & PCA` and `7. SEGMENT PROFILES`.
+
+    **Figures:** `02_choosing_k.png`, `03_pca_clusters.png`, `04_purchase_channels.png`, `05_cluster_profile_heatmap.png`
+
+    **Tables:** `05_choosing_k.csv`, `06_pca_loadings.csv`, `07_segment_sizes.csv`, `07_summary_metrics.csv`, `07_spending_by_category.csv`, `07_campaign_acceptance_rates.csv`, `07_other_behaviour.csv`, `07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`
+
+    **What to put in the report:**
+    - **Why 3 clusters:** use `02_choosing_k.png` / `05_choosing_k.csv` (elbow + silhouette). Be honest if the scores are low or another k looks better, and say why 3 is still a practical choice.
+    - **PCA graph (`03_pca_clusters.png`):** state how much variance PC1 and PC2 explain (section 6) and what the axes mean using `06_pca_loadings.csv` (which features have the largest weights). Say whether the clusters are visibly separated or overlap.
+    - **Segment sizes:** share of customers in each segment (`07_segment_sizes.csv`).
+    - **Profile of each segment:** use the heatmap (`05_cluster_profile_heatmap.png`, red = above average, blue = below) and `07_summary_metrics.csv` to describe each group in a sentence (income, age, children, spending, web visits, recency).
+    - **Check the cluster names** against these tables. The names are assigned automatically from income and number of children, so make sure they really describe the groups (especially "Mature Customers": check the `Age` column).
+    - **Behaviour beyond clustering:** favourite product categories (`07_spending_by_category.csv`), preferred purchase channel (`04_purchase_channels.png`), campaign response per campaign (`07_campaign_acceptance_rates.csv`), discount use and complaints (`07_other_behaviour.csv`), education and household (`07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`).
+    - **Recommendation per segment:** who they are, how they shop, and what to offer them (e.g. which campaign worked best for which group, which channel to use).
+
+    </details>
 - [ ] Identifying the factors affecting selected method of purchase
 - [ ] Summarizing the recommendations for effective marketing of the products to particular groups of
 customers
@@ -20,70 +75,6 @@ customers
 ## Efra's work
 - [x] Preferred purchase segments across customer segments
 - [x] Customer segments visualized in PCA
-
----
-
-## Report checklist: what to include and where to find it
-
-Run `python3 customer_research.py`. The console output is split into numbered sections (`1.` – `7.`). All figures are saved in `results/figures/` and all tables in `results/tables/`.
-
-- [ ] Application of appropriate data pre-processing methods for subsequent valid data analysis
-<details>
-<summary><b>What to write and where to find it</b></summary>
-
-**Console:** sections `1. DATA INSPECTION`, `2. DATA PRE-PROCESSING & CLEANING LOG` and `3. OUTLIERS & SKEWNESS`.
-
-**Files:** `results/tables/01_missing_values_raw.csv`, `01_describe_raw.csv`, `02_imputed_numeric_values.csv`, `03_outliers_and_skewness.csv`
-
-**What to put in the report:**
-- Dataset size and what was wrong with it: number of missing values per column (section 1), number of duplicate rows removed, number of invalid `Year_Birth` values (< 1920 or -1).
-- How each problem was handled and why: median imputation for numeric columns (robust to outliers), "Unknown" for categorical ones, duplicates removed, invalid birth years replaced by the median.
-- How `Age` was computed (reference year printed in section 2, taken from the latest `Dt_Customer` year).
-- Marital status grouping into `Partner` / `Single` / `Unknown` / `Other`, and how many records fell into "Other".
-- Outliers and skewness (section 3, table `03_outliers_and_skewness.csv`): `Income` and `Total_Mnt` are strongly right-skewed, so extreme values were capped at the 1st/99th percentile and log-transformed for modelling. The `skew_raw` vs `skew_after_processing` columns show the effect.
-- Scaling: all features were standardized (`StandardScaler`) because K-Means and PCA are distance/variance based.
-
-</details>
-
-- [ ] Selection of the features relating to the targeted customer group
-
-<details>
-<summary><b>What to write and where to find it</b></summary>
-
-**Console:** section `4. FEATURE SELECTION - correlation of the clustering features`.
-
-**Files:** `results/figures/01_feature_correlation.png`, `results/tables/04_feature_correlation.csv`, `results/tables/03_outliers_and_skewness.csv`
-
-**What to put in the report:**
-- Define the targeted customer group first (e.g. all customers of the company, to be split into segments for marketing).
-- List the 7 clustering features (`Income`, `Age`, `Total_Mnt`, `Total_Purchases`, `Children`, `NumWebVisitsMonth`, `Recency`) and explain why each is relevant: who the customer is (income, age, children), how much they buy (total spending, purchases), how they engage (web visits, recency).
-- Explain engineered features (`Total_Mnt`, `Total_Purchases`, `Children`): they summarize several raw columns into one meaningful variable.
-- Use the correlation heatmap to show that the features are not redundant. Point out the pairs with high correlation (probably `Income` with `Total_Mnt`) and state whether you kept both and why.
-- Explain what was deliberately NOT used for clustering (campaign acceptance, complaints, education, household type, discount purchases) and that these are used afterwards to describe the segments (see next point).
-
-</details>
-
-- [ ] Identifying and interpreting different groups of customers with similar/different "characteristics"
-
-<details>
-<summary><b>What to write and where to find it</b></summary>
-
-**Console:** sections `5. CHOOSING THE NUMBER OF CLUSTERS`, `6. CLUSTERING & PCA` and `7. SEGMENT PROFILES`.
-
-**Figures:** `02_choosing_k.png`, `03_pca_clusters.png`, `04_purchase_channels.png`, `05_cluster_profile_heatmap.png`
-
-**Tables:** `05_choosing_k.csv`, `06_pca_loadings.csv`, `07_segment_sizes.csv`, `07_summary_metrics.csv`, `07_spending_by_category.csv`, `07_campaign_acceptance_rates.csv`, `07_other_behaviour.csv`, `07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`
-
-**What to put in the report:**
-- **Why 3 clusters:** use `02_choosing_k.png` / `05_choosing_k.csv` (elbow + silhouette). Be honest if the scores are low or another k looks better, and say why 3 is still a practical choice.
-- **PCA graph (`03_pca_clusters.png`):** state how much variance PC1 and PC2 explain (section 6) and what the axes mean using `06_pca_loadings.csv` (which features have the largest weights). Say whether the clusters are visibly separated or overlap.
-- **Segment sizes:** share of customers in each segment (`07_segment_sizes.csv`).
-- **Profile of each segment:** use the heatmap (`05_cluster_profile_heatmap.png`, red = above average, blue = below) and `07_summary_metrics.csv` to describe each group in a sentence (income, age, children, spending, web visits, recency).
-- **Check the cluster names** against these tables. The names are assigned automatically from income and number of children, so make sure they really describe the groups (especially "Mature Customers": check the `Age` column).
-- **Behaviour beyond clustering:** favourite product categories (`07_spending_by_category.csv`), preferred purchase channel (`04_purchase_channels.png`), campaign response per campaign (`07_campaign_acceptance_rates.csv`), discount use and complaints (`07_other_behaviour.csv`), education and household (`07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`).
-- **Recommendation per segment:** who they are, how they shop, and what to offer them (e.g. which campaign worked best for which group, which channel to use).
-
-</details>
  
 ## Carmen's suggestions what could we find more
 1. Is there any relationship between education and, f. e., income, kid/teenhome, complain, amount of wine, fruits, vegetables, meat, fish, sweet, gold products?
