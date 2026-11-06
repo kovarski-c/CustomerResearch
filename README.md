@@ -61,7 +61,7 @@ git push                          # send it to GitHub
 ```
 
 <details>
-<summary>## Branches</summary>
+<summary><h2>Branches</h2></summary>
 
 Use a branch when you work on something bigger, so you don't break the others' code.
 
