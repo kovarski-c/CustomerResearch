@@ -100,3 +100,12 @@ git diff                          # unstaged changes
 git stash / git stash pop         # put changes aside / bring them back
 ```
 </details>
+
+## Run the code
+
+Make sure you are in the project folder and the venv is active (you see `(.venv)` at the start of the line), then:
+
+```bash
+python3 customer_research.py      # macOS / Linux
+python customer_research.py       # Windows
+```
