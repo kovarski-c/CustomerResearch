@@ -76,7 +76,7 @@ customers
 - [x] Preferred purchase segments across customer segments
 - [x] Customer segments visualized in PCA
  
-## Carmen's suggestions what could we find more
+## Carmen's suggestions of what could we find more
 1. Is there any relationship between education and, f. e., income, kid/teenhome, complain, amount of wine, fruits, vegetables, meat, fish, sweet, gold products?
 2. What is the relationship between how many kids/teens are in the household or what's the customer's age, and number of sweets or wine purchased?
 3. Which campaign worked best and for which segments? Is it possible to predict it (logreg or random forest)?
