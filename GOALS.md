@@ -1,8 +1,16 @@
 # Goals
 ## Suggested goals from the file
-- [ ] Application of appropriate data pre-processing methods for subsequent valid data analysis
-- [ ] Selection of the features relating to the targeted customer group
-- [ ] Identifying and interpreting different groups of customers with similar/different „characteristics“
+- [x] Application of appropriate data pre-processing methods for subsequent valid data analysis
+
+  We inspected the raw data (missing values, duplicates, ranges) and then removed duplicate rows, replaced invalid birth years, imputed missing values (median for numeric, "Unknown" for categorical) and grouped marital status into broader categories. Every cleaning step is logged with the number of affected records. Skewed variables (`Income`, `Total_Mnt`) were capped at the 1st/99th percentile and log-transformed, and all clustering features were standardized.
+
+- [x] Selection of the features relating to the targeted customer group
+
+  We selected seven features describing who the customer is (`Income`, `Age`, `Children`), how much they buy (`Total_Mnt`, `Total_Purchases`) and how they engage with the company (`NumWebVisitsMonth`, `Recency`), some of them aggregated from the raw columns. A Spearman correlation heatmap shows that the features carry mostly independent information. Variables not used for clustering (campaigns, complaints, education, household) are kept to describe the segments afterwards.
+
+- [x] Identifying and interpreting different groups of customers with similar/different „characteristics“
+
+  K-Means clustering (k = 3, supported by the elbow method and silhouette score) splits customers into three segments, which are visualized with PCA and named from their profiles. Each segment is described by its size, income, age, children, spending, preferred channel and web visits, and by variables outside the clustering (spending mix, campaign acceptance, complaints, discount purchases, education, household). This interpretation will be extended by the follow-up questions.
 - [ ] Identifying the factors affecting selected method of purchase
 - [ ] Summarizing the recommendations for effective marketing of the products to particular groups of
 customers
