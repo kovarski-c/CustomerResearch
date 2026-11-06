@@ -70,7 +70,7 @@ Run `python3 customer_research.py`. The console output is split into numbered se
 - [ ] Summarizing the recommendations for effective marketing of the products to particular groups of
 customers
 - [ ] Effective visualization of measured multimodal data
-- [ ]... (no limits :-)
+- [ ] ... (no limits :-)
 
 ## Efra's work
 - [x] Preferred purchase segments across customer segments
