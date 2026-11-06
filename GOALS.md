@@ -1,10 +1,120 @@
 # Goals
 ## Suggested goals from the file
 - [ ] Application of appropriate data pre-processing methods for subsequent valid data analysis
-- Selection of the features relating to the targeted customer group
-- Identifying and interpreting different groups of customers with similar/different „characteristics“
-- Identifying the factors affecting selected method of purchase
-- Summarizing the recommendations for effective marketing of the products to particular groups of
+- [ ] Selection of the features relating to the targeted customer group
+- [ ] Identifying and interpreting different groups of customers with similar/different „characteristics“
+- [ ] Identifying the factors affecting selected method of purchase
+- [ ] Summarizing the recommendations for effective marketing of the products to particular groups of
 customers
-- Effective visualization of measured multimodal data
-- ... (no limits :-)
+- [ ] Effective visualization of measured multimodal data
+- [ ]... (no limits :-)
+
+## Efra's work
+- [x] Preferred purchase segments across customer segments
+- [x] Customer segments visualized in PCA
+
+---
+
+## Report checklist: what to include and where to find it
+
+Run `python3 customer_research.py`. The console output is split into numbered sections (`1.` – `7.`). All figures are saved in `results/figures/` and all tables in `results/tables/`.
+
+- [ ] Application of appropriate data pre-processing methods for subsequent valid data analysis
+<details>
+<summary><b>What to write and where to find it</b></summary>
+
+**Console:** sections `1. DATA INSPECTION`, `2. DATA PRE-PROCESSING & CLEANING LOG` and `3. OUTLIERS & SKEWNESS`.
+
+**Files:** `results/tables/01_missing_values_raw.csv`, `01_describe_raw.csv`, `02_imputed_numeric_values.csv`, `03_outliers_and_skewness.csv`
+
+**What to put in the report:**
+- Dataset size and what was wrong with it: number of missing values per column (section 1), number of duplicate rows removed, number of invalid `Year_Birth` values (< 1920 or -1).
+- How each problem was handled and why: median imputation for numeric columns (robust to outliers), "Unknown" for categorical ones, duplicates removed, invalid birth years replaced by the median.
+- How `Age` was computed (reference year printed in section 2, taken from the latest `Dt_Customer` year).
+- Marital status grouping into `Partner` / `Single` / `Unknown` / `Other`, and how many records fell into "Other".
+- Outliers and skewness (section 3, table `03_outliers_and_skewness.csv`): `Income` and `Total_Mnt` are strongly right-skewed, so extreme values were capped at the 1st/99th percentile and log-transformed for modelling. The `skew_raw` vs `skew_after_processing` columns show the effect.
+- Scaling: all features were standardized (`StandardScaler`) because K-Means and PCA are distance/variance based.
+
+</details>
+
+- [ ] Selection of the features relating to the targeted customer group
+
+<details>
+<summary><b>What to write and where to find it</b></summary>
+
+**Console:** section `4. FEATURE SELECTION - correlation of the clustering features`.
+
+**Files:** `results/figures/01_feature_correlation.png`, `results/tables/04_feature_correlation.csv`, `results/tables/03_outliers_and_skewness.csv`
+
+**What to put in the report:**
+- Define the targeted customer group first (e.g. all customers of the company, to be split into segments for marketing).
+- List the 7 clustering features (`Income`, `Age`, `Total_Mnt`, `Total_Purchases`, `Children`, `NumWebVisitsMonth`, `Recency`) and explain why each is relevant: who the customer is (income, age, children), how much they buy (total spending, purchases), how they engage (web visits, recency).
+- Explain engineered features (`Total_Mnt`, `Total_Purchases`, `Children`): they summarize several raw columns into one meaningful variable.
+- Use the correlation heatmap to show that the features are not redundant. Point out the pairs with high correlation (probably `Income` with `Total_Mnt`) and state whether you kept both and why.
+- Explain what was deliberately NOT used for clustering (campaign acceptance, complaints, education, household type, discount purchases) and that these are used afterwards to describe the segments (see next point).
+
+</details>
+
+- [ ] Identifying and interpreting different groups of customers with similar/different "characteristics"
+
+<details>
+<summary><b>What to write and where to find it</b></summary>
+
+**Console:** sections `5. CHOOSING THE NUMBER OF CLUSTERS`, `6. CLUSTERING & PCA` and `7. SEGMENT PROFILES`.
+
+**Figures:** `02_choosing_k.png`, `03_pca_clusters.png`, `04_purchase_channels.png`, `05_cluster_profile_heatmap.png`
+
+**Tables:** `05_choosing_k.csv`, `06_pca_loadings.csv`, `07_segment_sizes.csv`, `07_summary_metrics.csv`, `07_spending_by_category.csv`, `07_campaign_acceptance_rates.csv`, `07_other_behaviour.csv`, `07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`
+
+**What to put in the report:**
+- **Why 3 clusters:** use `02_choosing_k.png` / `05_choosing_k.csv` (elbow + silhouette). Be honest if the scores are low or another k looks better, and say why 3 is still a practical choice.
+- **PCA graph (`03_pca_clusters.png`):** state how much variance PC1 and PC2 explain (section 6) and what the axes mean using `06_pca_loadings.csv` (which features have the largest weights). Say whether the clusters are visibly separated or overlap.
+- **Segment sizes:** share of customers in each segment (`07_segment_sizes.csv`).
+- **Profile of each segment:** use the heatmap (`05_cluster_profile_heatmap.png`, red = above average, blue = below) and `07_summary_metrics.csv` to describe each group in a sentence (income, age, children, spending, web visits, recency).
+- **Check the cluster names** against these tables. The names are assigned automatically from income and number of children, so make sure they really describe the groups (especially "Mature Customers": check the `Age` column).
+- **Behaviour beyond clustering:** favourite product categories (`07_spending_by_category.csv`), preferred purchase channel (`04_purchase_channels.png`), campaign response per campaign (`07_campaign_acceptance_rates.csv`), discount use and complaints (`07_other_behaviour.csv`), education and household (`07_education_by_cluster.csv`, `07_living_with_by_cluster.csv`).
+- **Recommendation per segment:** who they are, how they shop, and what to offer them (e.g. which campaign worked best for which group, which channel to use).
+
+</details>
+ 
+## Carmen's suggestions what could we find more
+1. Is there any relationship between education and, f. e., income, kid/teenhome, complain, amount of wine, fruits, vegetables, meat, fish, sweet, gold products?
+2. What is the relationship between how many kids/teens are in the household or what's the customer's age, and number of sweets or wine purchased?
+3. Which campaign worked best and for which segments? Is it possible to predict it (logreg or random forest)?
+4. Do people visiting web often also buy things online or do they just look at the goods they will purchase in the shop?
+5. Are catalogue customers older or richer than web customers?
+6. Who is buying in discounts?
+7. Relationship between `Complain` and `Recency`?
+
+<details><summary><h2>Data structure</h2></summary>
+
+`customer_personality_Final.csv` – summarises data on the target customer group in terms of
+demographic characteristics, shopping habits, etc..:
+- `ID`: customer’s ID
+- `Year_Birth`: customer’s birth year
+- `Education`: customer’s education level
+- `Marital_Status`: customer’s marital status
+- `Income`: customer’s yearly household income
+- `Kidhome`: number of children in customer’s household
+- `Teenhome`: number of teenagers in customer’s household
+- `Dt_Customer`: date of customer’s enrollment with the company
+- `Recency`: number of days since customer’s last purchase
+- `Complain`: 1 if the customer complained in the last 2 years, 0 otherwise
+- `MntWines`: Amount spent on wine in last 2 years
+- `MntFruits`: Amount spent on fruits in last 2 years
+- `MntMeatProducts`: Amount spent on meat in last 2 years
+- `MntFishProducts`: Amount spent on fish in last 2 years
+- `MntSweetProducts`: Amount spent on sweets in last 2 years
+- `MntGoldProds`: Amount spent on gold in last 2 years
+- `NumDealsPurchases`: Number of purchases made with a discount
+- `AcceptedCmp1`: 1 if customer accepted the offer in the 1st campaign, 0 otherwise
+- `AcceptedCmp2`: 1 if customer accepted the offer in the 2nd campaign, 0 otherwise
+- `AcceptedCmp3`: 1 if customer accepted the offer in the 3rd campaign, 0 otherwise
+- `AcceptedCmp4`: 1 if customer accepted the offer in the 4th campaign, 0 otherwise
+- `AcceptedCmp5`: 1 if customer accepted the offer in the 5th campaign, 0 otherwise
+- `Response`: 1 if customer accepted the offer in the last campaign, 0 otherwise
+- `NumWebPurchases`: Number of purchases made through the company’s website
+- `NumCatalogPurchases`: Number of purchases made using a catalogue
+- `NumStorePurchases`: Number of purchases made directly in stores
+- `NumWebVisitsMonth`: Number of visits to company’s website in the last month
+</details>

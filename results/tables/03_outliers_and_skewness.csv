@@ -1,0 +1,8 @@
+,outliers_IQR_rule,skew_raw,skew_after_processing
+Income,1,0.25,-1.06
+Age,0,0.19,0.2
+Total_Mnt,0,0.91,-0.31
+Total_Purchases,0,0.41,0.39
+Children,18,0.48,0.48
+NumWebVisitsMonth,1,-0.02,-0.46
+Recency,0,0.03,0.03
