@@ -14,12 +14,17 @@ Three come directly from the dataset (Income, NumWebVisitsMonth, and Recency), w
 Age (derived from Year_Birth), Total_Mnt (total spent across all 6 product categories), Total_Purchases (total transactions across web, catalog, and store), 
 and Children (Kidhome + Teenhome).
 
+Features were selected on a domain basis to cover **three aspects of the customer** (demographics, spending, engagement), raw product/channel columns were **aggregated 
+to avoid redundancy**, and campaign/complaint/education variables were **intentionally excluded** from clustering so they could be used to validate and describe segments.
+
 ### 3. Based on what are the clusters chosen (Efra)
 The clusters are chosen mathematically by the K-Means clustering algorithm using Euclidean distance across the 7 standardized features (Income, Age, Total_Mnt, Total_Purchases, Children, NumWebVisitsMonth, and Recency).
 
 First, StandardScaler puts all 7 features on the exact same scale (mean of 0, standard deviation of 1) so that high-number variables like Income don't overpower smaller ones like Children. Then, K-Means places 3 center points (centroids) in that 7-dimensional space and assigns each customer to the closest centroid based on their overall similarity across all 7 behaviors and demographics, repeating the process until the groups are as compact and distinct as possible.
 
 ### 4. Why we chose 3 clusters and not 4 based on Elbow and Silhouette method (Carmen)
+
+The elbow curve shows no distinct bend, and the silhouette score is highest for k = 2 (0.315) but low overall, indicating weak cluster separation. We chose k = 3 because it scores better than k = 4 on silhouette and because it gives three business-interpretable segments (high income/big spens, low income/families, middle class), which a two-cluster solution would not (only "rich" vs. "poor").
 
 ### 5. Upload notebook (Meiirim)
 ### 6. Deliberately: aggregate Meiirims notebook with ours (Meiirim)
