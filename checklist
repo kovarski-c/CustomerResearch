@@ -1,6 +1,20 @@
 1. Understand what the PCA (picture 3) is about (Efra)
+
+What the PCA plot is about: Because we group customers across 7 variables at once, we cannot draw a 7-dimensional chart, 
+so PCA compresses those 7 features into 2 summary axes (PCA1 and PCA2) that retain 62.7% of the original data's variance. 
+PCA1 separates customers by spending power versus household size and web visits, while PCA2 separates them primarily by age,
+allowing us to visually confirm on a flat 2D scatter plot that our customer clusters form distinct, 
+well-separated groups rather than random overlapping points.
+
 2. Where we got the 7 features (Carmen)
 3. Based on what are the clusters chosen (Efra)
 4. Why we chose 3 clusters and not 4 based on Elbow and Silhouette method (Carmen)
+
+Where we got the 7 features: Instead of feeding all 29 raw columns—which contain noise, constant fields, 
+and fragmented product or channel counts—into the clustering algorithm, we condensed the dataset into 7 core behavioral and demographic metrics. 
+Three come directly from the dataset (Income, NumWebVisitsMonth, and Recency), while four are engineered summaries created to avoid redundancy: 
+Age (derived from Year_Birth), Total_Mnt (total spent across all 6 product categories), Total_Purchases (total transactions across web, catalog, and store), 
+and Children (Kidhome + Teenhome).
+
 5. Upload notebook (Meiirim)
 6. Deliberately: aggregate Meiirims notebook with ours (Meiirim)
