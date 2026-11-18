@@ -117,3 +117,23 @@ demographic characteristics, shopping habits, etc..:
 - `NumStorePurchases`: Number of purchases made directly in stores
 - `NumWebVisitsMonth`: Number of visits to company’s website in the last month
 </details>
+
+# Notes from the meeting
+
+How many values were missing, which methods did we use to handle with them…
+
+Which category of people buy most – which parameters are most important for the person to buy something
+
+Hypothesis of what the shop is – does it sell to rich people or bucket f. e.? → typical buyer (and his threshold for features, like min max income, percentages of such consumer of the ratio of all customers…)
+
+Education vs income → like 1/3 of big question
+
+We have to answer like 3-4 big questions
+
+eta, kmean, pca(+biplot), umap…
+
+What will happen in ten years → bankruptcy? Bigger profit?
+
+First on presentation → explain the dataset → basic parameters, statistical dependencies, which features are there, what does it show to us, missing values, how we imputed them, 
+
+10 mins presentation + 5 mins questions
