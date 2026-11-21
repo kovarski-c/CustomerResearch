@@ -1,0 +1,7 @@
+variable,spearman_rho_with_deal_share,p_value,significant_bonferroni
+Income,-0.7395,0.0,True
+Kidhome,0.7239,0.0,True
+Teenhome,0.265,0.0,True
+Age,-0.1377,0.001,True
+NumWebVisitsMonth,0.5993,0.0,True
+Total_Mnt,-0.7023,0.0,True

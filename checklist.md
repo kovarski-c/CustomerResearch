@@ -28,3 +28,9 @@ The elbow curve shows no distinct bend, and the silhouette score is highest for 
 
 ### 5. Upload notebook (Meiirim)
 ### 6. Deliberately: aggregate Meiirims notebook with ours (Meiirim)
+
+Done in branch `merge-k3-cleaning-hypotheses` (team decisions: k = 3, `Recency` out of the clustering, Meiirim's cleaning):
+- `customer_research.py` section 2 now uses the stricter cleaning (600 → 564 customers), section 5 adds bootstrap stability and Ward agreement for choosing k, and the new section 8 tests Carmen's questions as hypotheses H1–H7.
+- Results of the hypotheses: `HYPOTHESES.md`, tables `results/tables/08_*.csv`, figures `results/figures/06_*` – `11_*`.
+- `customer_research_analysis_2.ipynb` stays as an appendix (k = 5 version, multinomial channel model, documentation of every method). The 5 segments are sub-groups of our 3, so it does not contradict the main analysis.
+- Note for point 4 above: the numbers changed with the new cleaning and features (k = 3 silhouette is now 0.325, k = 2 0.356; without `Recency` the clusters are better separated).

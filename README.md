@@ -20,7 +20,7 @@ When active, your terminal shows `(.venv)` at the start of the line. Activate it
 With the venv active:
 
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn
+pip install numpy pandas matplotlib seaborn scikit-learn scipy
 ```
 
 (`sklearn` in the imports is installed under the name `scikit-learn`.)

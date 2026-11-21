@@ -1,12 +1,3 @@
-,imputed_with_median
-Income,13
-MntWines,22
-MntFruits,22
-MntMeatProducts,22
-MntFishProducts,22
-MntSweetProducts,22
-MntGoldProds,22
-NumWebPurchases,22
-NumCatalogPurchases,22
-NumStorePurchases,22
-NumWebVisitsMonth,22
+,imputed_with_KNN
+Year_Birth,70
+Income,12

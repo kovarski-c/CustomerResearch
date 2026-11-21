@@ -1,4 +1,4 @@
 Cluster_Name,MntWines,MntFruits,MntMeatProducts,MntFishProducts,MntSweetProducts,MntGoldProds
-Cluster 0: High-Income Big Spenders,535.5,60.8,415.7,89.6,63.8,71.5
-Cluster 1: Budget Families,33.7,3.8,20.6,6.4,4.8,13.7
-Cluster 2: Moderate-Income Mature Customers,457.5,20.0,134.6,32.1,22.5,50.9
+Cluster 0: High-Income Big Spenders,575.1,53.3,349.7,78.4,56.6,66.7
+Cluster 1: Moderate-Income Mature Customers,400.8,17.4,115.7,26.6,19.1,49.1
+Cluster 2: Budget Families,27.4,4.2,18.8,7.2,5.4,13.6

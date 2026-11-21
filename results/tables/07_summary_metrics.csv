@@ -1,4 +1,4 @@
-Cluster_Name,Income,Age,Total_Mnt,Total_Purchases,Children,NumWebVisitsMonth,Recency,Response
-Cluster 0: High-Income Big Spenders,73631.76,45.67,1236.95,19.15,0.18,2.52,46.11,0.22
-Cluster 1: Budget Families,32634.79,41.22,82.92,5.48,1.24,6.6,49.67,0.1
-Cluster 2: Moderate-Income Mature Customers,58151.02,49.14,717.65,15.67,1.19,6.08,47.94,0.11
+Cluster_Name,Income,Age,Children,Total_Mnt,Total_Purchases,NumDealsPurchases,NumWebVisitsMonth,Response
+Cluster 0: High-Income Big Spenders,71923.08,47.95,0.36,1179.79,18.84,1.36,3.23,0.22
+Cluster 1: Moderate-Income Mature Customers,54087.85,49.46,1.46,628.51,15.06,4.66,6.47,0.1
+Cluster 2: Budget Families,32373.07,41.12,1.18,76.65,5.38,1.84,6.52,0.09
