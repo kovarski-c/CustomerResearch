@@ -5,27 +5,28 @@ Run `python3 customer_research.py`. The console output is split into numbered se
 ## Suggested goals from the file
 - [x] Application of appropriate data pre-processing methods for subsequent valid data analysis
 
-  We inspected the raw data (missing values, duplicates, ranges) and then removed duplicate rows, replaced invalid birth years, imputed missing values (median for numeric, "Unknown" for categorical) and grouped marital status into broader categories. Every cleaning step is logged with the number of affected records. Skewed variables (`Income`, `Total_Mnt`) were capped at the 1st/99th percentile and log-transformed, and all clustering features were standardized.
+  We inspected the raw data (missing values, duplicates, ranges) and cleaned it in a logged sequence (600 → 564 customers): dropped the 2 constant columns, set 82 invalid birth years (−1, 1893–1900) to missing, removed 22 customers with no spending/channel data at all, removed 11 duplicate customers stored under a different ID, and removed 3 contradictory records found with the Mahalanobis distance (χ² cut-off p = 0.9999). A Mann–Whitney test showed the remaining missing values are random, so `Year_Birth` and `Income` were imputed with KNN (k = 5) and `Education` / `Marital_Status` got an "Unknown" category. `Total_Mnt` is log-transformed and all clustering features are standardized.
   <details>
     <summary><b>What to write and where to find it</b></summary>
 
     **Console:** sections `1. DATA INSPECTION`, `2. DATA PRE-PROCESSING & CLEANING LOG` and `3. OUTLIERS & SKEWNESS`.
 
-    **Files:** `results/tables/01_missing_values_raw.csv`, `01_describe_raw.csv`, `02_imputed_numeric_values.csv`, `03_outliers_and_skewness.csv`
+    **Files:** `results/tables/01_missing_values_raw.csv`, `01_describe_raw.csv`, `02_cleaning_log.csv`, `02_mahalanobis_outliers.csv`, `02_missingness_test.csv`, `02_imputed_numeric_values.csv`, `03_outliers_and_skewness.csv`
 
     **What to put in the report:**
-    - Dataset size and what was wrong with it: number of missing values per column (section 1), number of duplicate rows removed, number of invalid `Year_Birth` values (< 1920 or -1).
-    - How each problem was handled and why: median imputation for numeric columns (robust to outliers), "Unknown" for categorical ones, duplicates removed, invalid birth years replaced by the median.
+    - Dataset size and what was wrong with it: number of missing values per column (section 1), 82 invalid `Year_Birth` values, 22 empty records, 11 duplicates under another ID, 3 contradictory records (`02_cleaning_log.csv`).
+    - Why not the median: ~14 % of birth years are invalid, so the median would give all of them the same age (artificial peak). KNN takes the age of the 5 most similar customers. The missingness test (`02_missingness_test.csv`, no significant row) shows that imputation does not bias the results.
+    - Why Mahalanobis and not IQR: the IQR rule flags ~100 genuine big spenders. Mahalanobis looks at the combination of values and finds only 3 impossible records (e.g. income 2 447 with 1 725 spent on meat and 28 catalogue purchases) — see `02_mahalanobis_outliers.csv`.
     - How `Age` was computed (reference year printed in section 2, taken from the latest `Dt_Customer` year).
-    - Marital status grouping into `Partner` / `Single` / `Unknown` / `Other`, and how many records fell into "Other".
-    - Outliers and skewness (section 3, table `03_outliers_and_skewness.csv`): `Income` and `Total_Mnt` are strongly right-skewed, so extreme values were capped at the 1st/99th percentile and log-transformed for modelling. The `skew_raw` vs `skew_after_processing` columns show the effect.
+    - Marital status grouping into `Partner` / `Single` / `Unknown` / `Other`.
+    - Skewness (section 3): `Total_Mnt` is right-skewed and is log-transformed for modelling (`skew_raw` vs `skew_after_processing`).
     - Scaling: all features were standardized (`StandardScaler`) because K-Means and PCA are distance/variance based.
 
     </details>
 
 - [x] Selection of the features relating to the targeted customer group
 
-  We selected seven features describing who the customer is (`Income`, `Age`, `Children`), how much they buy (`Total_Mnt`, `Total_Purchases`) and how they engage with the company (`NumWebVisitsMonth`, `Recency`), some of them aggregated from the raw columns. A Spearman correlation heatmap shows that the features carry mostly independent information. Variables not used for clustering (campaigns, complaints, education, household) are kept to describe the segments afterwards.
+  We selected seven features describing who the customer is (`Income`, `Age`, `Children`), how much they buy (`Total_Mnt`, `Total_Purchases`) and how they behave (`NumDealsPurchases` = price sensitivity, `NumWebVisitsMonth` = online engagement), some of them aggregated from the raw columns. `Recency` was replaced by `NumDealsPurchases` because it is uniformly distributed and uncorrelated with everything else, i.e. noise for clustering (silhouette for k = 3 rises from ~0.25 to 0.33 without it); it is still used for campaign response (H3). Variables not used for clustering (channels, campaigns, complaints, education, household) are kept to describe and validate the segments afterwards.
 
   <details>
     <summary><b>What to write and where to find it</b></summary>
@@ -36,7 +37,7 @@ Run `python3 customer_research.py`. The console output is split into numbered se
 
     **What to put in the report:**
     - Define the targeted customer group first (e.g. all customers of the company, to be split into segments for marketing).
-    - List the 7 clustering features (`Income`, `Age`, `Total_Mnt`, `Total_Purchases`, `Children`, `NumWebVisitsMonth`, `Recency`) and explain why each is relevant: who the customer is (income, age, children), how much they buy (total spending, purchases), how they engage (web visits, recency).
+    - List the 7 clustering features (`Income`, `Age`, `Children`, `Total_Mnt`, `Total_Purchases`, `NumDealsPurchases`, `NumWebVisitsMonth`) and explain why each is relevant: who the customer is (income, age, children), how much they buy (total spending, purchases), how they behave (discount purchases, web visits). Explain why `Recency` was left out (see above).
     - Explain engineered features (`Total_Mnt`, `Total_Purchases`, `Children`): they summarize several raw columns into one meaningful variable.
     - Use the correlation heatmap to show that the features are not redundant. Point out the pairs with high correlation (probably `Income` with `Total_Mnt`) and state whether you kept both and why.
     - Explain what was deliberately NOT used for clustering (campaign acceptance, complaints, education, household type, discount purchases) and that these are used afterwards to describe the segments (see next point).
@@ -45,7 +46,7 @@ Run `python3 customer_research.py`. The console output is split into numbered se
 
 - [x] Identifying and interpreting different groups of customers with similar/different „characteristics“
 
-  K-Means clustering (k = 3, supported by the elbow method and silhouette score) splits customers into three segments, which are visualized with PCA and named from their profiles. Each segment is described by its size, income, age, children, spending, preferred channel and web visits, and by variables outside the clustering (spending mix, campaign acceptance, complaints, discount purchases, education, household). This interpretation will be extended by the follow-up questions.
+  K-Means clustering (k = 3: silhouette 0.33, bootstrap stability 0.93, i.e. the segments are reproducible; k = 2 only splits "rich vs poor" and k = 4 is unstable, 0.69) splits customers into three segments: Budget Families (43 %), Moderate-Income Mature Customers (22 %, the most deal-oriented group) and High-Income Big Spenders (35 %, 71 % of all revenue), which are visualized with PCA and named from their profiles. Each segment is described by its size, income, age, children, spending, preferred channel and web visits, and by variables outside the clustering (spending mix, campaign acceptance, complaints, discount purchases, education, household). This interpretation will be extended by the follow-up questions.
 
   <details>
     <summary><b>What to write and where to find it</b></summary>
@@ -67,6 +68,8 @@ Run `python3 customer_research.py`. The console output is split into numbered se
 
     </details>
 - [ ] Identifying the factors affecting selected method of purchase
+
+  Partly answered by hypotheses H4 (web visitors) and H5 (catalogue vs web customers) in `HYPOTHESES.md`; the full multinomial model is in `customer_research_analysis_2.ipynb`, section 7.
 - [ ] Summarizing the recommendations for effective marketing of the products to particular groups of
 customers
 - [ ] Effective visualization of measured multimodal data

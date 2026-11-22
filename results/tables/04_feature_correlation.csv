@@ -1,8 +1,8 @@
-,Income,Age,Total_Mnt,Total_Purchases,Children,NumWebVisitsMonth,Recency
-Income,1.0,0.24,0.83,0.78,-0.37,-0.58,-0.07
-Age,0.24,1.0,0.18,0.21,0.04,-0.14,-0.01
-Total_Mnt,0.83,0.18,1.0,0.92,-0.46,-0.47,-0.01
-Total_Purchases,0.78,0.21,0.92,1.0,-0.37,-0.46,-0.01
-Children,-0.37,0.04,-0.46,-0.37,1.0,0.45,0.05
-NumWebVisitsMonth,-0.58,-0.14,-0.47,-0.46,0.45,1.0,0.01
-Recency,-0.07,-0.01,-0.01,-0.01,0.05,0.01,1.0
+,Income,Age,Children,Total_Mnt,Total_Purchases,NumDealsPurchases,NumWebVisitsMonth
+Income,1.0,0.27,-0.37,0.86,0.8,-0.2,-0.6
+Age,0.27,1.0,0.05,0.2,0.23,0.06,-0.16
+Children,-0.37,0.05,1.0,-0.48,-0.38,0.56,0.46
+Total_Mnt,0.86,0.2,-0.48,1.0,0.91,-0.02,-0.47
+Total_Purchases,0.8,0.23,-0.38,0.91,1.0,0.1,-0.45
+NumDealsPurchases,-0.2,0.06,0.56,-0.02,0.1,1.0,0.37
+NumWebVisitsMonth,-0.6,-0.16,0.46,-0.47,-0.45,0.37,1.0

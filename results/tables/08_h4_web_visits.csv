@@ -1,0 +1,5 @@
+y,spearman_rho_with_web_visits,p_value
+NumWebPurchases,-0.1572,0.0002
+Web_Share,0.5144,0.0
+NumStorePurchases,-0.4899,0.0
+Total_Purchases,-0.4527,0.0

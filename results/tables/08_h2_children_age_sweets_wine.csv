@@ -1,0 +1,7 @@
+,x,y,spearman_rho,p_value,significant_bonferroni
+0,Kidhome,MntSweetProducts,-0.4673,0.0,True
+1,Kidhome,MntWines,-0.6067,0.0,True
+2,Teenhome,MntSweetProducts,-0.1912,0.0,True
+3,Teenhome,MntWines,0.1718,0.0,True
+4,Age,MntSweetProducts,0.0416,0.324,False
+5,Age,MntWines,0.2734,0.0,True
