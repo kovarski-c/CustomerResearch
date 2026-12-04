@@ -1,0 +1,5 @@
+model,ROC_AUC,ROC_AUC_sd,PR_AUC,PR_AUC_sd
+logistic regression,0.835,0.07,0.573,0.123
+logistic regression (balanced),0.837,0.068,0.572,0.117
+random forest,0.859,0.051,0.569,0.086
+random forest (balanced),0.853,0.052,0.553,0.077

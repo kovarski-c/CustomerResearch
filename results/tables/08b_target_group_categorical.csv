@@ -1,0 +1,5 @@
+feature,chi2,p_value,cramers_v
+Cluster_Name,16.522,0.0003,0.1712
+Living_With,14.4494,0.0007,0.1601
+Edu_Level,7.7362,0.0518,0.1171
+Preferred_Channel,22.3374,0.0001,0.199

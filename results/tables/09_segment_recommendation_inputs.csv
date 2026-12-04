@@ -1,0 +1,4 @@
+Cluster_Name,customers_%,revenue_%,median_income,avg_children,deal_share_%,web_visits,store_%,web_%,catalog_%,over_indexed_product,over_indexed_channel,best_past_campaign,last_campaign_%
+Cluster 2: Budget Families,42.6,5.5,31256.0,1.18,33.3,6.5,57.0,36.0,8.0,MntGoldProds,Store,AcceptedCmp3,9.2
+Cluster 0: Moderate-Income Mature Customers,22.2,23.7,53790.0,1.46,27.8,6.5,47.0,37.0,16.0,MntWines,Web,AcceptedCmp4,9.6
+Cluster 1: High-Income Big Spenders,35.3,70.8,71499.0,0.36,6.2,3.2,45.0,27.0,28.0,MntMeatProducts,Catalog,AcceptedCmp5,21.6

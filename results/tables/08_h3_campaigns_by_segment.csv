@@ -1,0 +1,7 @@
+campaign,overall_rate_%,rate_%_Budget Families,rate_%_Moderate-Income Mature Customers,rate_%_High-Income Big Spenders,chi2,p_value,significant_bonferroni
+AcceptedCmp1,5.6738,0.0,2.4,14.5729,46.3864,0.0,True
+AcceptedCmp2,1.2411,0.0,1.6,2.5126,5.772,0.0558,False
+AcceptedCmp3,5.4965,7.0833,2.4,5.5276,3.4712,0.1763,False
+AcceptedCmp4,9.0426,0.8333,16.8,14.0704,34.9265,0.0,True
+AcceptedCmp5,6.383,0.0,0.0,18.0905,70.5322,0.0,True
+Response,13.6525,9.1667,9.6,21.608,16.522,0.0003,True

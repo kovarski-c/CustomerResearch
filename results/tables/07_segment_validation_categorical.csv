@@ -1,0 +1,4 @@
+variable,chi2,dof,p_value,cramers_v
+Edu_Level,17.5113,6,0.0076,0.1246
+Living_With,0.8303,4,0.9343,0.0271
+Preferred_Channel,87.1318,6,0.0,0.2779

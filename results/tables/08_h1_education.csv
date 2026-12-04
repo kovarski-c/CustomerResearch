@@ -1,0 +1,10 @@
+variable,median_Basic,median_Undergraduate,median_Postgraduate,p_value,epsilon2,significant_bonferroni
+Income,24537.0,47961.0,55366.5,0.0001,0.0423,True
+Kidhome,1.0,0.0,0.0,0.2261,0.0066,False
+Teenhome,0.0,0.0,0.0,0.0282,0.0158,False
+MntWines,1.0,124.0,274.0,0.0,0.0843,True
+MntFruits,6.5,7.0,6.5,0.0386,0.0144,False
+MntMeatProducts,8.0,53.0,67.5,0.0048,0.0236,True
+MntFishProducts,10.5,15.0,8.0,0.003,0.0256,True
+MntSweetProducts,3.5,10.0,5.5,0.0038,0.0246,True
+MntGoldProds,13.0,25.0,16.0,0.0086,0.021,False

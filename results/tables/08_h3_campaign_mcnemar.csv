@@ -1,0 +1,16 @@
+,campaign_A,campaign_B,A_only,B_only,statistic,p_value,significant_bonferroni
+0,AcceptedCmp1,AcceptedCmp2,27,2,19.8621,0.0,True
+1,AcceptedCmp1,AcceptedCmp3,28,27,0.0,1.0,False
+2,AcceptedCmp1,AcceptedCmp4,17,36,6.1132,0.0134,False
+3,AcceptedCmp1,AcceptedCmp5,18,22,0.225,0.6353,False
+4,AcceptedCmp1,Response,13,58,27.2676,0.0,True
+5,AcceptedCmp2,AcceptedCmp3,7,31,13.9211,0.0002,True
+6,AcceptedCmp2,AcceptedCmp4,0,44,42.0227,0.0,True
+7,AcceptedCmp2,AcceptedCmp5,3,32,22.4,0.0,True
+8,AcceptedCmp2,Response,3,73,62.6447,0.0,True
+9,AcceptedCmp3,AcceptedCmp4,31,51,4.4024,0.0359,False
+10,AcceptedCmp3,AcceptedCmp5,29,34,0.254,0.6143,False
+11,AcceptedCmp3,Response,13,59,28.125,0.0,True
+12,AcceptedCmp4,AcceptedCmp5,35,20,3.5636,0.0591,False
+13,AcceptedCmp4,Response,31,57,7.1023,0.0077,False
+14,AcceptedCmp5,Response,17,58,21.3333,0.0,True

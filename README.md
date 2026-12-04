@@ -109,3 +109,11 @@ Make sure you are in the project folder and the venv is active (you see `(.venv)
 python3 customer_research.py      # macOS / Linux
 python customer_research.py       # Windows
 ```
+
+The script is the canonical analysis (k = 3 segmentation). It prints numbered sections to the
+console, saves figures to `results/figures/` and tables to `results/tables/`.
+
+- `EXPLANATION.md` - every method and result explained in plain English (start here!).
+- `GOALS.md` - assignment goals + which output answers what. `checklist.md` - oral-exam prep.
+- `archive/` - superseded versions (v1 basic script, Meiirim's k = 5 notebook + its figures,
+  first results). Reference only, nothing there is used.

@@ -1,0 +1,17 @@
+channel_vs_store,variable,odds_ratio_per_SD,ci_low,ci_high,significant
+Web,Income,0.843,0.36,2.184,False
+Web,Age,1.124,0.786,1.708,False
+Web,Kidhome,0.933,0.577,1.641,False
+Web,Teenhome,0.811,0.543,1.113,False
+Web,Tenure_months,0.601,0.372,0.847,True
+Web,NumDealsPurchases,1.032,0.721,1.661,False
+Web,NumWebVisitsMonth,6.14,4.131,11.71,True
+Web,Total_Mnt,5.264,2.288,17.725,True
+Catalog,Income,0.625,0.145,2.449,False
+Catalog,Age,1.583,1.099,2.382,True
+Catalog,Kidhome,0.044,0.005,0.11,True
+Catalog,Teenhome,0.825,0.276,1.849,False
+Catalog,Tenure_months,0.936,0.551,1.677,False
+Catalog,NumDealsPurchases,0.514,0.114,1.719,False
+Catalog,NumWebVisitsMonth,1.232,0.647,2.36,False
+Catalog,Total_Mnt,14.406,2.848,466.53,True

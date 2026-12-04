@@ -1,4 +1,4 @@
 Cluster_Name,Total_Accepted_Cmp,NumDealsPurchases,Complain
-Cluster 0: High-Income Big Spenders,0.8,1.41,0.01
-Cluster 1: Budget Families,0.2,1.98,0.02
-Cluster 2: Moderate-Income Mature Customers,0.38,3.52,0.0
+Cluster 0: Moderate-Income Mature Customers,0.33,4.66,0.0
+Cluster 1: High-Income Big Spenders,0.76,1.36,0.01
+Cluster 2: Budget Families,0.17,1.84,0.02

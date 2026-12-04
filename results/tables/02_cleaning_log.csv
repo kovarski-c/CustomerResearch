@@ -1,0 +1,8 @@
+step,affected,rows_remaining
+Drop constant columns,"Z_CostContact, Z_Revenue",600
+Year_Birth < 1920 (incl. -1) set to missing,82,600
+Remove customers with no spending/channel data,22,578
+Remove duplicate customers (different ID),11,567
+Remove multivariate outliers (Mahalanobis),3,564
+KNN-impute Year_Birth and Income,82,564
+Education / Marital_Status -> 'Unknown',110 / 148,564
