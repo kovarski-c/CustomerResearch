@@ -114,6 +114,8 @@ The script is the canonical analysis (k = 3 segmentation). It prints numbered se
 console, saves figures to `results/figures/` and tables to `results/tables/`.
 
 - `EXPLANATION.md` - every method and result explained in plain English (start here!).
+- `presentation/` - the talk (`customer_research_vmm.pptx`, speaker notes included) and its
+  generator `make_pptx.py` - edit the script and re-run to change slides (see `presentation/README.md`).
 - `GOALS.md` - assignment goals + which output answers what. `checklist.md` - oral-exam prep.
 - `archive/` - superseded versions (v1 basic script, Meiirim's k = 5 notebook + its figures,
   first results). Reference only, nothing there is used.
